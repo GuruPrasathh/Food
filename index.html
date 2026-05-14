@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Food Plaza</title>
+
+  <!-- Remix Icon -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+  />
+
+  <!-- Swiper CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+  />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-header">
+      <div class="nav-logo">
+        <a href="#">Food Plaza</a>
+      </div>
+
+      <div class="nav-menu-btn" id="menu-btn">
+        <i class="ri-menu-3-line"></i>
+      </div>
+    </div>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#service">Service</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="#checkout">Checkout</a></li>
+    </ul>
+
+    <div class="nav-btns">
+      <button class="btn">
+        <i class="ri-search-line"></i>
+      </button>
+
+      <button class="btn" id="cart-btn">
+        <i class="ri-shopping-bag-line"></i>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="section-container header-container" id="home">
+
+    <div class="header-content">
+
+      <div class="header-top">
+        <h2>Eat Healthy, Stay Healthy</h2>
+      </div>
+
+      <h1>Be The <span>First</span> Delivery & Easy Pick Up</h1>
+
+      <p>
+        Be the first to experience hassle-free delivery and easy pick-up options.
+      </p>
+
+      <div class="header-btns">
+        <button class="btn">Order Now</button>
+
+        <button class="btn"
+          onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+          Place Order
+        </button>
+      </div>
+
+    </div>
+
+    <div class="header-image">
+      <img src="assets/Screenshot 2026-05-13 104504.png" alt="Screenshot preview" />
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <section class="section-container menu-container" id="menu">
+
+    <h2 class="section-header">
+      Our Popular <span>Dishes</span>
+    </h2>
+
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <h4>Kala Bhuna</h4>
+
+        <p>
+          A rich and flavorful slow-cooked beef dish.
+        </p>
+
+        <div class="menu-card-footer">
+          <h3>₹399</h3>
+          <button type="button" class="btn add-cart" data-name="Kala Bhuna" data-price="399">Add To Cart</button>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <h4>Handi Mutton</h4>
+
+        <p>
+          Tender mutton simmered to perfection.
+        </p>
+
+        <div class="menu-card-footer">
+          <h3>₹599</h3>
+          <button type="button" class="btn add-cart" data-name="Handi Mutton" data-price="599">Add To Cart</button>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <h4>Egg Curry</h4>
+
+        <p>
+          Boiled eggs in spicy gravy.
+        </p>
+
+        <div class="menu-card-footer">
+          <h3>₹249</h3>
+          <button type="button" class="btn add-cart" data-name="Egg Curry" data-price="249">Add To Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICE -->
+  <section class="service" id="service">
+
+    <div class="section-container service-container">
+
+      <h2 class="section-header">
+        How Does It <span>Works</span>
+      </h2>
+
+      <div class="service-grid">
+
+        <div class="service-card">
+          <h4>Choose Your Meals</h4>
+          <p>Browse and select your favorite dishes easily.</p>
+        </div>
+
+        <div class="service-card">
+          <h4>Track Your Order</h4>
+          <p>Real-time tracking from kitchen to doorstep.</p>
+        </div>
+
+        <div class="service-card">
+          <h4>Fast Delivery</h4>
+          <p>Easy pickup and lightning-fast delivery service.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section class="section-container" id="order">
+    <h2 class="section-header">
+      Place <span>Your Order</span>
+    </h2>
+
+    <div class="order-box">
+      <input type="text" id="order-name" placeholder="Enter Your Name" />
+      <input type="text" id="order-food" placeholder="Enter Food Name" />
+      <span class="dish-price" id="dish-price">Price: ₹0</span>
+      <button class="btn" id="place-order-btn" type="button">Place Order</button>
+    </div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section class="section-container checkout-container" id="checkout">
+    <h2 class="section-header">Checkout <span>Page</span></h2>
+
+    <div class="checkout-grid">
+      <div class="checkout-panel cart-panel">
+        <h3>Cart Items</h3>
+        <div class="cart-list" id="cart-list">
+          <p class="empty-msg">Your cart is empty.</p>
+        </div>
+        <div class="checkout-actions">
+          <p>Total: <strong id="cart-total">₹0.00</strong></p>
+          <button id="checkout-btn" type="button" class="btn">Checkout Cart</button>
+        </div>
+      </div>
+
+      <div class="checkout-panel order-panel">
+        <h3>Order History</h3>
+        <div class="order-history" id="order-history">
+          <p class="empty-msg">No orders yet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="footer-container">
+
+      <div class="footer-col">
+        <h3>Food Plaza</h3>
+        <p>
+          Fast delivery and healthy delicious meals.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Phone: <a href="tel:+9181xxxxxx59">+91 81xxxxxx59</a></p>
+        <p>Email: <a href="mailto:foodplaza@gmail.com">foodplaza@gmail.com</a></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Help</h4>
+        <p>Need assistance? Reach out to our support team for fast help.</p>
+        <p><a href="mailto:foodplaza@gmail.com">foodplaza@gmail.com</a></p>
+      </div>
+
+    </div>
+
+    <div class="footer-bar">
+      Copyright © 2024 Food Plaza
+    </div>
+
+  </footer>
+
+  <!-- Swiper -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+
+</body>
+</html>
